@@ -1,4 +1,4 @@
-/* Little Leaf Café: week 9 (PHP) */
+/* Little Leaf Café: week 10 (PHP + MySQL) */
 
 * {
   box-sizing: border-box;
@@ -152,4 +152,26 @@ a.button {
   color: white;
   background-color: #2f4a3a;
   text-decoration: none;
+}
+
+/* Week 10: the category label and the bookings table */
+.category {
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #b5462a;
+}
+
+table {
+  margin: 0 auto;
+  border-collapse: collapse;
+  background-color: white;
+}
+
+th,
+td {
+  padding: 8px 16px;
+  border: 1px solid #e6dccf;
+  text-align: left;
 }

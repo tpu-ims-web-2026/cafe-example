@@ -1,4 +1,5 @@
 <?php
+require 'config.php';
 $pageTitle = 'Book a table';
 
 // Empty values for the first visit, before the form is sent.
@@ -21,9 +22,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (count($errors) === 0) {
+        // Week 10: save the booking. The values come from the user,
+        // so they go in with a prepared statement, never glued into the SQL.
+        $stmt = $pdo->prepare('INSERT INTO bookings (guest_name, guests) VALUES (?, ?)');
+        $stmt->execute([$name, (int) $guests]);
+
         $thankYou = 'Thank you, ' . htmlspecialchars($name) . '! Your table for '
                   . (int) $guests . ' is booked.';
-        // Next weeks: save the booking in the database here.
         $name = '';
         $guests = '';
     }
