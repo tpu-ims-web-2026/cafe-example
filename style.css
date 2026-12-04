@@ -1,4 +1,4 @@
-/* Little Leaf Café: week 10 (PHP + MySQL) */
+/* Little Leaf Café: week 11 (CRUD and search) */
 
 * {
   box-sizing: border-box;
@@ -174,4 +174,25 @@ td {
   padding: 8px 16px;
   border: 1px solid #e6dccf;
   text-align: left;
+}
+
+/* Week 11: links on the cards, the admin page and the search */
+.card h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+form.inline {
+  display: inline;
+  margin: 0;
+}
+
+select {
+  padding: 8px;
+  font-size: 16px;
+}
+
+.results {
+  list-style: none;
+  padding: 0;
 }

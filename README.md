@@ -1,6 +1,6 @@
-# Little Leaf Café: Week 10 (PHP + MySQL)
+# Little Leaf Café: Week 11 (CRUD and search)
 
-The café site from week 9, now with a database: the menu comes from a table and every booking is saved.
+The café site from week 10, now with an admin page to add, edit and delete dishes, a page for each dish and a search.
 
 ## How to run it with XAMPP
 
@@ -23,6 +23,11 @@ Opening the files by double-click (`file:///...`) does not work: PHP runs only t
 | `index.php` | Variables and `echo`. |
 | `menu.php` | Reads the menu from the database with a JOIN; a `foreach` builds the cards. |
 | `booking.php` | A form sent with POST, checked on the server, saved with a prepared statement. |
+| `dish.php` | One dish, chosen by the address: `dish.php?id=3`. Unknown id: “Dish not found”. |
+| `search.php` | A search form (GET) and a prepared `LIKE` query. |
+| `admin-menu.php` | The list of dishes with Edit and Delete, and the form to add a dish. |
+| `edit-dish.php` | Changes one dish: `edit-dish.php?id=3`. |
+| `delete-dish.php` | Deletes one dish; accepts only POST. |
 | `bookings.php` | Lists all bookings, newest first. From week 12 only the admin can open it. |
 | `contact.php` | The shortest page: header, content, footer. |
 | `order.js` | The order list from week 6 (DOM). |
@@ -30,7 +35,7 @@ Opening the files by double-click (`file:///...`) does not work: PHP runs only t
 
 ## Try it yourself
 
-1. In phpMyAdmin, add a seventh row to `menu_items`. Reload the menu: the card appears.
-2. Make a booking, then open `http://localhost/cafe/bookings.php`. Your booking is in the list.
-3. Add a third category, `Desserts`, and move the strawberry cake into it with an UPDATE.
-4. Export the database (Export tab, format SQL) and compare the file with `database.sql`.
+1. Open `http://localhost/cafe/admin-menu.php`, add a dish, edit its price, delete it.
+2. Search for `tea`, then for `cake`. Search for something that does not exist.
+3. Open `dish.php?id=999`: the page says the dish was not found.
+4. The admin pages are open to everyone this week. In week 12 a login protects them.
